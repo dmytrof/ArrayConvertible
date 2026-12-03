@@ -50,7 +50,7 @@ class ToArrayConvertibleTraitTest extends TestCase
                     }
                 };
             }
-            protected function convertToArrayDateTime(\DateTimeInterface $value, string $property = null): string
+            protected function convertToArrayDateTime(\DateTimeInterface $value, ?string $property = null): string
             {
                 if ($property === 'date') {
                     return $value->format('Y-m-d');
