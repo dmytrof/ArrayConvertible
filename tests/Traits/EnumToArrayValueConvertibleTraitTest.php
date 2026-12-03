@@ -38,6 +38,8 @@ class EnumToArrayValueConvertibleTraitTest extends TestCase
         $this->assertEquals($enum, $enum->prepareMergeArrayValue($enum->value));
         $enum = IntType::THREE;
         $this->assertEquals($enum, $enum->prepareMergeArrayValue($enum->value));
+        $this->assertNull($enum->prepareMergeArrayValue(4));
+        $this->assertNull($enum->prepareMergeArrayValue(5));
 
         $enum = StringType::FOO;
         $this->assertEquals($enum, $enum->prepareMergeArrayValue($enum->value));
@@ -45,6 +47,8 @@ class EnumToArrayValueConvertibleTraitTest extends TestCase
         $this->assertEquals($enum, $enum->prepareMergeArrayValue($enum->value));
         $enum = StringType::BAZ;
         $this->assertEquals($enum, $enum->prepareMergeArrayValue($enum->value));
+        $this->assertNull($enum->prepareMergeArrayValue('qwe'));
+        $this->assertNull($enum->prepareMergeArrayValue('test'));
 
         $enum = NotBackedEnum::ONE;
         $this->expectException(ArrayConvertibleException::class);

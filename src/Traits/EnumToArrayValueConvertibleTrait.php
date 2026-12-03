@@ -29,7 +29,7 @@ trait EnumToArrayValueConvertibleTrait
     /**
      * Prepares merge array value to set to object
      */
-    public function prepareMergeArrayValue(mixed $value): static
+    public function prepareMergeArrayValue(mixed $value): ?static
     {
         $this->checkBackedEnum();
         if (!\is_string($value) && !\is_int($value)) {
@@ -42,7 +42,7 @@ trait EnumToArrayValueConvertibleTrait
             );
         }
 
-        return self::from($value);
+        return self::tryFrom($value);
     }
 
     /**
